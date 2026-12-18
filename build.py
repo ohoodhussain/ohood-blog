@@ -204,6 +204,8 @@ def build():
         sm = "".join(f"<url><loc>{CFG['url'].rstrip('/')}{u}</loc></url>" for u in urls)
         (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    for f in (SRC / "root").glob("*"):   # files served at the site root (e.g. Google verification)
+        shutil.copy(f, OUT / f.name)
     host = CFG["url"].split("://", 1)[-1].strip("/")
     if "github.io" not in host:   # custom domain for GitHub Pages
         (OUT / "CNAME").write_text(host + "\n", encoding="utf-8")
