@@ -131,7 +131,7 @@ def render_body(md_text):
 def row(p):
     return (f'<a class="row st" href="{BASE}/{p["slug"]}/">{cover_html(p, "im")}'
             f'<div><i>{esc(CATS[p["category"]]["name"])}</i><h3>{esc(p["title"])}</h3>'
-            f'<small>{ar_num(p.get("minutes", 5))} دقايق</small></div><span class="go">اقرئي ←</span></a>')
+            f'<p class="sum">{esc(p["tldr"])}</p><small>{ar_num(p.get("minutes", 5))} دقايق</small></div><span class="go">اقرئي ←</span></a>')
 
 
 def build():
@@ -173,7 +173,6 @@ def build():
         body = (f'<article class="paper st"><div class="top"><div><a class="tag" href="{BASE}/{p["category"]}/">{esc(c["name"])}</a>'
                 f'<h1>{esc(p["title"])}</h1><div class="meta">{esc(CFG["author"])} · {ar_date(p["date"])} · {ar_num(p.get("minutes", 5))} دقايق قراءة</div></div>'
                 f'{cover_html(p, "cover")}</div>'
-                f'<div class="tldr"><b>باختصار:</b> {esc(p["tldr"])}</div>'
                 f'<div class="body">{render_body(p["body"])}</div>{join_box(True)}</article>'
                 f'<a class="back" href="{BASE}/">← كل المقالات</a>'
                 f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
