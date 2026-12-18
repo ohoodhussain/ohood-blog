@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent
 SRC, OUT = ROOT / "src", ROOT / "docs"
 CFG = yaml.safe_load((ROOT / "site.yml").read_text(encoding="utf-8"))
 BASE = CFG["base"].rstrip("/")          # "/ohood-blog" on the trial link, "" on ohoodhussain.com
+import hashlib
+CSS_V = hashlib.md5((Path(__file__).parent / "src/assets/site.css").read_bytes()).hexdigest()[:8]
 TEST = CFG.get("test_mode", True)        # hides the site from Google
 CATS = CFG["categories"]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -52,7 +54,7 @@ def page(title, desc, body, path, og_img="backstage-curtain.webp"):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{CFG['url'].rstrip('/')}/assets/img/{og_img}"><meta property="og:locale" content="ar_SA">
 {FONTS}
-<link rel="stylesheet" href="{BASE}/assets/site.css">
+<link rel="stylesheet" href="{BASE}/assets/site.css?v={CSS_V}">
 </head><body>
 {testbar}<div class="ging"></div>
 <div class="wrap">
@@ -76,7 +78,7 @@ st.textContent="ما وصل، جربي مرة ثانية.";}}).finally(function(
 def join_box(with_img=False):
     form = (f'<form class="form sib" method="POST" action="{esc(CFG["brevo_form"])}" target="_blank">'
             '<input type="email" name="EMAIL" required placeholder="إيميلك" aria-label="إيميلك" autocomplete="email">'
-            '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">'
+            '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
             '<input type="hidden" name="locale" value="en">'
             '<button>انضمي للرحلة</button></form><div class="soon" role="status" aria-live="polite"></div>')
     if with_img:
