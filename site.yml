@@ -4,6 +4,9 @@ base: ""
 url: "https://ohoodhussain.com"
 test_mode: false
 
+# Brevo sign-up form «فورم المدونة» → list «مشتركين المدونة»
+brevo_form: "https://6eb2a0f8.sibforms.com/serve/MUIFAMoxl92tTXChSvn6j3VR-fbOhZ8igCmj-tpugtxuEiBTL3eTGAOS_kqTyAYO6B1AQoU1hRJ0TsinOutWTcaGx5p4lZ4ctQerIgy-eFLu3aiUmxerEE7CA_LpCxrOckSi8axGFA775EsV7jTPY39THLK2QAZyNik-_BQqjIAVGCV0r-lgyVVZvl3NXN1baPBsB0hlEa8l6eoLQw=="
+
 site_title: "عهود — ما في شي مضمون… بس أنا مكملة"
 description: "عهود، محللة بيانات تبني أكاديمية نواة قدامكم: خلف الكواليس، وتحليل البيانات، ويومياتها بين الوظيفة ونواة."
 author: "عهود"

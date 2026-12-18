@@ -62,12 +62,23 @@ def page(title, desc, body, path, og_img="backstage-curtain.webp"):
 </div>
 <div class="ging"></div>
 <footer>عهود · {ar_num(date.today().year)}</footer>
+<script>
+document.querySelectorAll("form.sib").forEach(function(f){{f.addEventListener("submit",function(e){{
+e.preventDefault();var st=f.nextElementSibling,b=f.querySelector("button");if(f.querySelector(".hp").value)return;
+b.disabled=true;st.textContent="لحظة…";
+fetch(f.action+"?isAjax=1",{{method:"POST",body:new FormData(f),mode:"no-cors"}}).then(function(){{
+f.reset();st.textContent="تم 🌱 كل ما كتبت شي جديد يوصلك.";}}).catch(function(){{
+st.textContent="ما وصل، جربي مرة ثانية.";}}).finally(function(){{b.disabled=false;}});}});}});
+</script>
 </body></html>"""
 
 
 def join_box(with_img=False):
-    form = ('<form class="form" onsubmit="return false"><input type="email" placeholder="إيميلك" aria-label="إيميلك">'
-            '<button>انضمي للرحلة</button></form><div class="soon">نموذج الاشتراك يشتغل لما نفتح الموقع</div>')
+    form = (f'<form class="form sib" method="POST" action="{esc(CFG["brevo_form"])}" target="_blank">'
+            '<input type="email" name="EMAIL" required placeholder="إيميلك" aria-label="إيميلك" autocomplete="email">'
+            '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">'
+            '<input type="hidden" name="locale" value="en">'
+            '<button>انضمي للرحلة</button></form><div class="soon" role="status" aria-live="polite"></div>')
     if with_img:
         return (f'<div class="end" id="join">{img_tag("mailbox.webp", "عهود ترسل رسالة")}'
                 f'<div><h3>تكوني معي في الرحلة؟</h3>{form}</div></div>')

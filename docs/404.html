@@ -17,4 +17,12 @@
 </div>
 <div class="ging"></div>
 <footer>عهود · ٢٠٢٦</footer>
+<script>
+document.querySelectorAll("form.sib").forEach(function(f){f.addEventListener("submit",function(e){
+e.preventDefault();var st=f.nextElementSibling,b=f.querySelector("button");if(f.querySelector(".hp").value)return;
+b.disabled=true;st.textContent="لحظة…";
+fetch(f.action+"?isAjax=1",{method:"POST",body:new FormData(f),mode:"no-cors"}).then(function(){
+f.reset();st.textContent="تم 🌱 كل ما كتبت شي جديد يوصلك.";}).catch(function(){
+st.textContent="ما وصل، جربي مرة ثانية.";}).finally(function(){b.disabled=false;});});});
+</script>
 </body></html>

@@ -13,8 +13,16 @@
 <div class="wrap">
 <nav class="nav"><a class="logo" href="/">عهود<span>.</span></a>
 <ul><li><a href="/behind-the-scenes/">خلف الكواليس</a></li><li><a href="/data/">تحليل البيانات</a></li><li><a href="/diary/">يومياتي</a></li><li class="cta"><a href="#join">انضمي للرحلة</a></li></ul></nav>
-<div class="cathead"><div class="circ" style="background:#f7dcd5"><img src="/assets/img/diary-walking.webp" alt="يومياتي" width="625" height="640"></div><h1>يومياتي</h1><p>الوظيفة والفجر ونواة</p></div><h2 class="h2">المقالات</h2><div class="list"><div class="empty st">ما في مقالات هنا للحين… قريب 🌱</div></div><div class="join st" id="join"><h3>تكوني معي في الرحلة؟</h3><p>كل ما كتبت شي جديد يوصلك.</p><form class="form" onsubmit="return false"><input type="email" placeholder="إيميلك" aria-label="إيميلك"><button>انضمي للرحلة</button></form><div class="soon">نموذج الاشتراك يشتغل لما نفتح الموقع</div></div>
+<div class="cathead"><div class="circ" style="background:#f7dcd5"><img src="/assets/img/diary-walking.webp" alt="يومياتي" width="625" height="640"></div><h1>يومياتي</h1><p>الوظيفة والفجر ونواة</p></div><h2 class="h2">المقالات</h2><div class="list"><div class="empty st">ما في مقالات هنا للحين… قريب 🌱</div></div><div class="join st" id="join"><h3>تكوني معي في الرحلة؟</h3><p>كل ما كتبت شي جديد يوصلك.</p><form class="form sib" method="POST" action="https://6eb2a0f8.sibforms.com/serve/MUIFAMoxl92tTXChSvn6j3VR-fbOhZ8igCmj-tpugtxuEiBTL3eTGAOS_kqTyAYO6B1AQoU1hRJ0TsinOutWTcaGx5p4lZ4ctQerIgy-eFLu3aiUmxerEE7CA_LpCxrOckSi8axGFA775EsV7jTPY39THLK2QAZyNik-_BQqjIAVGCV0r-lgyVVZvl3NXN1baPBsB0hlEa8l6eoLQw==" target="_blank"><input type="email" name="EMAIL" required placeholder="إيميلك" aria-label="إيميلك" autocomplete="email"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><input type="hidden" name="locale" value="en"><button>انضمي للرحلة</button></form><div class="soon" role="status" aria-live="polite"></div></div>
 </div>
 <div class="ging"></div>
 <footer>عهود · ٢٠٢٦</footer>
+<script>
+document.querySelectorAll("form.sib").forEach(function(f){f.addEventListener("submit",function(e){
+e.preventDefault();var st=f.nextElementSibling,b=f.querySelector("button");if(f.querySelector(".hp").value)return;
+b.disabled=true;st.textContent="لحظة…";
+fetch(f.action+"?isAjax=1",{method:"POST",body:new FormData(f),mode:"no-cors"}).then(function(){
+f.reset();st.textContent="تم 🌱 كل ما كتبت شي جديد يوصلك.";}).catch(function(){
+st.textContent="ما وصل، جربي مرة ثانية.";}).finally(function(){b.disabled=false;});});});
+</script>
 </body></html>
