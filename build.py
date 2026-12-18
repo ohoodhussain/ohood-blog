@@ -109,6 +109,8 @@ def ar_date(d):
 
 
 def cover_html(p, cls):
+    if p.get("cover_bg") and cls == "cover":   # article page: character free, no background
+        return f'<div class="cover free">{img_tag(p["cover"], p["title"], eager=True)}</div>'
     if p.get("cover_bg"):   # transparent character on a colour
         return f'<div class="{cls}" style="background:{esc(p["cover_bg"])}">{img_tag(p["cover"], p["title"], eager=cls == "cover")}</div>'
     return f'<div class="{cls} full">{img_tag(p["cover"], p["title"], eager=cls == "cover")}</div>'
