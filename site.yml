@@ -1,0 +1,46 @@
+# Trial link: base "/ohood-blog", url https://ohoodhussain.github.io/ohood-blog
+# On launch with the domain: base "", url https://ohoodhussain.com, test_mode false
+base: "/ohood-blog"
+url: "https://ohoodhussain.github.io/ohood-blog"
+test_mode: true
+
+site_title: "عهود — ما في شي مضمون… بس أنا مكملة"
+description: "عهود، محللة بيانات تبني أكاديمية نواة قدامكم: خلف الكواليس، وتحليل البيانات، ويومياتها بين الوظيفة ونواة."
+author: "عهود"
+
+home:
+  title_html: 'ما في شي مضمون…<br>بس أنا <span>مكملة</span>.'
+  img: backstage-curtain.webp
+  img_alt: "عهود قدام الستارة مرتبة، وورا الستارة تسوي ١٠٠ شي"
+  intro:
+    - "أنا عهود، وقاعدة أبني نواة. أجرب وأحاول، وما في شي مضمون."
+    - "ما أعرف هذي الرحلة فين بتنتهي، ولا لمتى بتستمر، ولا إيش بتكون النتايج. بس أعرف شي واحد: لو وقفت دحين، أكيد ما في نتيجة."
+    - "عشان كذا حابة أشارككم الرحلة، وتكونوا معي فيها."
+    - "وتحليل البيانات غيّر حياتي، فحابة تشوفوا من قريب إذا يناسبكم، وأساعدكم تدخلوا المجال."
+
+# key = folder in the link (ohoodhussain.com/<key>/)
+categories:
+  behind-the-scenes:
+    name: "خلف الكواليس"
+    sub: "كيف أبني نواة"
+    img: bts-ladder.webp
+    bg: "#fdf1d6"
+    nav: true
+  data:
+    name: "تحليل البيانات"
+    sub: "Excel · Power BI · SQL"
+    img: data-laptop.webp
+    bg: "#ffffff"
+    nav: true
+  diary:
+    name: "يومياتي"
+    sub: "الوظيفة والفجر ونواة"
+    img: diary-walking.webp
+    bg: "#f7dcd5"
+    nav: true
+  wins:
+    name: "إنجازات صغيرة"
+    sub: "اللي زبط أخيراً"
+    img: celebrating.webp
+    bg: "#e9e4f4"
+    nav: false
