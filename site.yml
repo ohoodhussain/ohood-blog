@@ -1,8 +1,8 @@
 # Trial link: base "/ohood-blog", url https://ohoodhussain.github.io/ohood-blog
 # On launch with the domain: base "", url https://ohoodhussain.com, test_mode false
-base: "/ohood-blog"
-url: "https://ohoodhussain.github.io/ohood-blog"
-test_mode: true
+base: ""
+url: "https://ohoodhussain.com"
+test_mode: false
 
 site_title: "عهود — ما في شي مضمون… بس أنا مكملة"
 description: "عهود، محللة بيانات تبني أكاديمية نواة قدامكم: خلف الكواليس، وتحليل البيانات، ويومياتها بين الوظيفة ونواة."
