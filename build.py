@@ -54,6 +54,9 @@ def page(title, desc, body, path, og_img="backstage-curtain.webp"):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{CFG['url'].rstrip('/')}/assets/img/{og_img}"><meta property="og:locale" content="ar_SA">
 {FONTS}
+<link rel="icon" href="{BASE}/favicon.ico" sizes="48x48">
+<link rel="icon" href="{BASE}/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{BASE}/apple-touch-icon.png">
 <link rel="stylesheet" href="{BASE}/assets/site.css?v={CSS_V}">
 </head><body>
 {testbar}<div class="ging"></div>
