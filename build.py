@@ -81,7 +81,7 @@ st.textContent="ما وصل، جربي مرة ثانية.";}}).finally(function(
 def join_box(with_img=False):
     form = (f'<form class="form sib" method="POST" action="{esc(CFG["brevo_form"])}" target="_blank">'
             '<input type="email" name="EMAIL" required placeholder="إيميلك" aria-label="إيميلك" autocomplete="email">'
-            '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
+            '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" style="position:absolute;right:0;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none">'
             '<input type="hidden" name="locale" value="en">'
             '<button>انضمي للرحلة</button></form><div class="soon" role="status" aria-live="polite"></div>')
     if with_img:
