@@ -8,6 +8,7 @@ cover: cover-file.webp               # in src/assets/img/ — article covers hav
 minutes: 5
 tldr: "جملتين تلخص المقالة (تطلع في صندوق «باختصار»)."
 excerpt: "سطر واحد يطلع في Google وفي الواتساب لما أحد يرسل الرابط."
+# offer: bootcamp                    # adds the bootcamp line at the end of the article
 draft: true                          # true = not published
 ---
 

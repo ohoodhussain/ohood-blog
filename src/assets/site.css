@@ -37,6 +37,7 @@ img{max-width:100%;height:auto}
 
 /* categories */
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.cats.n1,.cats.n2,.cats.n3{display:flex;justify-content:center;gap:40px}.cats.n1 .cat,.cats.n2 .cat,.cats.n3 .cat{flex:0 1 220px}
 .cat{display:block}
 .circ{width:200px;max-width:100%;aspect-ratio:1;margin:0 auto;border-radius:50%;background:#fff;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transition:transform .2s}
 .cat:hover .circ{transform:translateY(-4px) rotate(-2deg)}
@@ -92,6 +93,7 @@ img{max-width:100%;height:auto}
 .body h3{font:700 20px "Playpen Sans Arabic",cursive;color:var(--leaf);margin:20px 0 6px}
 .body ul,.body ol{margin:0 22px 16px 0;font-size:18px}
 .body strong{color:var(--leaf)}
+.more{margin:30px 0 72px}
 .body a{color:var(--rose);border-bottom:1.5px dashed var(--rose)}
 .ill{margin:26px auto;text-align:center}
 .ill .c{display:flex;justify-content:center}

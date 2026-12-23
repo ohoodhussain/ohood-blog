@@ -21,6 +21,13 @@ home:
     - "عشان كذا حابة أشارككم الرحلة، وتكونوا معي فيها."
     - "وتحليل البيانات غيّر حياتي، فحابة تشوفوا من قريب إذا يناسبكم، وأساعدكم تدخلوا المجال."
 
+# Lines an article can end with: put `offer: bootcamp` in its front matter
+offers:
+  bootcamp:
+    text: "والشخص اللي كنت أتمنى يكون معايا، هذا اللي أسويه دحين في معسكر نواة: جلسة كل أسبوع معاكِ لحالك، وملاحظات على كل مشروع."
+    link: "تفاصيل المعسكر هنا"
+    url: "https://ohoodhussain.github.io/nawah-links/bootcamp/"
+
 # key = folder in the link (ohoodhussain.com/<key>/)
 categories:
   behind-the-scenes:

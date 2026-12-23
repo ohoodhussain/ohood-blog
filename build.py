@@ -23,6 +23,7 @@ import hashlib
 CSS_V = hashlib.md5((Path(__file__).parent / "src/assets/site.css").read_bytes()).hexdigest()[:8]
 TEST = CFG.get("test_mode", True)        # hides the site from Google
 CATS = CFG["categories"]
+LIVE = set()                             # categories that have at least one article
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Playpen+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet">')
 esc = html.escape
@@ -40,11 +41,11 @@ def img_tag(name, alt="", cls="", eager=False):
     return f'<img src="{BASE}/assets/img/{esc(name)}" alt="{esc(alt)}"{size}{load}{c}>'
 
 
-def page(title, desc, body, path, og_img="backstage-curtain.webp"):
-    robots = '<meta name="robots" content="noindex,nofollow">' if TEST else ""
+def page(title, desc, body, path, og_img="backstage-curtain.webp", hide=False):
+    robots = '<meta name="robots" content="noindex,nofollow">' if TEST else '<meta name="robots" content="noindex">' if hide else ""
     url = CFG["url"].rstrip("/") + path
     testbar = '<div class="testbar">نسخة تجريبية — الموقع مخفي عن Google</div>' if TEST else ""
-    nav = "".join(f'<li><a href="{BASE}/{k}/">{esc(v["name"])}</a></li>' for k, v in CATS.items() if v.get("nav"))
+    nav = "".join(f'<li><a href="{BASE}/{k}/">{esc(v["name"])}</a></li>' for k, v in CATS.items() if v.get("nav") and k in LIVE)
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -144,6 +145,20 @@ def render_body(md_text):
     return markdown.markdown(md_text, extensions=["extra", "sane_lists"])
 
 
+def after_article(p, posts):
+    """Plain lines under the article: optional offer (front matter `offer:`) + links to other articles."""
+    out = ""
+    o = CFG.get("offers", {}).get(p.get("offer"))
+    if o:
+        out += f'<p>{esc(o["text"])} <a href="{esc(o["url"])}">{esc(o["link"])}</a></p>'
+    others = [q for q in posts if q["slug"] != p["slug"]]
+    others.sort(key=lambda q: q["category"] != p["category"])   # same category first, newest first
+    if others:
+        links = "<br>".join(f'<a href="{BASE}/{q["slug"]}/">{esc(q["title"])}</a>' for q in others[:3])
+        out += f'<p><strong>اقرئي كمان:</strong><br>{links}</p>'
+    return f'<div class="more">{out}</div>' if out else ""
+
+
 def row(p):
     return (f'<a class="row st" href="{BASE}/{p["slug"]}/">{cover_html(p, "im")}'
             f'<div><i>{esc(CATS[p["category"]]["name"])}</i><h3>{esc(p["title"])}</h3>'
@@ -155,17 +170,18 @@ def build():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
     posts = load_posts()
+    LIVE.update(p["category"] for p in posts)   # empty categories stay hidden until their first article
     H = CFG["home"]
 
     # home
     paras = "".join(f"<p>{esc(x)}</p>" for x in H["intro"])
     cats = "".join(
         f'<a class="cat" href="{BASE}/{k}/"><div class="circ" style="background:{v["bg"]}">{img_tag(v["img"], v["name"])}</div>'
-        f'<b>{esc(v["name"])}</b><span>{esc(v["sub"])}</span></a>' for k, v in CATS.items())
+        f'<b>{esc(v["name"])}</b><span>{esc(v["sub"])}</span></a>' for k, v in CATS.items() if k in LIVE)
     lst = "".join(row(p) for p in posts[:6]) or '<div class="empty st">أول مقالة قريب 🌱</div>'
     body = (f'<section class="hero st"><div><h1>{H["title_html"]}</h1>{paras}<a class="btn" href="#join">انضمي للرحلة</a></div>'
             f'<div class="scal">{img_tag(H["img"], H["img_alt"], eager=True)}</div></section>'
-            f'<h2 class="h2">اختاري من فين تبدأي</h2><div class="cats">{cats}</div>'
+            f'<h2 class="h2">اختاري من فين تبدأي</h2><div class="cats n{len(LIVE)}">{cats}</div>'
             f'<h2 class="h2">آخر المقالات</h2><div class="list">{lst}</div>{join_box()}')
     (OUT / "index.html").write_text(page(CFG["site_title"], CFG["description"], body, "/"), encoding="utf-8")
 
@@ -177,7 +193,7 @@ def build():
                 f'<h1>{esc(v["name"])}</h1><p>{esc(v["sub"])}</p></div><h2 class="h2">المقالات</h2><div class="list">{lst}</div>{join_box()}')
         d = OUT / k
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(f'{v["name"]} — عهود', v["sub"], body, f"/{k}/", v["img"]), encoding="utf-8")
+        (d / "index.html").write_text(page(f'{v["name"]} — عهود', v["sub"], body, f"/{k}/", v["img"], hide=k not in LIVE), encoding="utf-8")
 
     # articles
     for p in posts:
@@ -189,7 +205,7 @@ def build():
         body = (f'<article class="paper st"><div class="top"><div><a class="tag" href="{BASE}/{p["category"]}/">{esc(c["name"])}</a>'
                 f'<h1>{esc(p["title"])}</h1><div class="meta">{esc(CFG["author"])} · {ar_date(p["date"])} · {ar_num(p.get("minutes", 5))} دقايق قراءة</div></div>'
                 f'{cover_html(p, "cover")}</div>'
-                f'<div class="body">{render_body(p["body"])}</div>{join_box(True)}</article>'
+                f'<div class="body">{render_body(p["body"])}{after_article(p, posts)}</div>{join_box(True)}</article>'
                 f'<a class="back" href="{BASE}/">← كل المقالات</a>'
                 f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
         d = OUT / p["slug"]
@@ -203,7 +219,7 @@ def build():
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     else:
         (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {CFG['url'].rstrip('/')}/sitemap.xml\n", encoding="utf-8")
-        urls = ["/"] + [f"/{k}/" for k in CATS] + [f'/{p["slug"]}/' for p in posts]
+        urls = ["/"] + [f"/{k}/" for k in CATS if k in LIVE] + [f'/{p["slug"]}/' for p in posts]
         sm = "".join(f"<url><loc>{CFG['url'].rstrip('/')}{u}</loc></url>" for u in urls)
         (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
