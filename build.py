@@ -165,7 +165,7 @@ def after_article(p, posts):
 
 
 def row(p):
-    return (f'<a class="row st{" wide" if p.get("card") == "wide" else ""}" href="{BASE}/{p["slug"]}/">{cover_html(p, "im")}'
+    return (f'<a class="row st" href="{BASE}/{p["slug"]}/">{cover_html(p, "im")}'
             f'<div><i>{esc(CATS[p["category"]]["name"])}</i><h3>{esc(p["title"])}</h3>'
             f'<p class="sum">{esc(p["tldr"])}</p><small>{ar_minutes(p.get("minutes", 5))}</small></div><span class="go">اقرئي ←</span></a>')
 

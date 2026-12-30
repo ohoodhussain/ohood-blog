@@ -4,7 +4,6 @@ slug: ai-agents-at-work
 date: 2026-12-30
 category: behind-the-scenes
 cover: ai-agents-at-work-cover.webp
-card: wide
 minutes: 2
 tldr: "بدل ما أقعد أعيد مع الـAI من جديد كل مرة، قلت ليش ما أدربه؟ هنا أحكي كيف بدأت بأحمد، وإيش لسه أصلح له، وليش ما وظفت بشر."
 excerpt: "كنت كل مرة أعيد مع الـAI من جديد، فقلت ليش ما أدربه؟ دحين عندي 10 موظفين AI، شالوا عني كثير، بس لسه أدربهم."

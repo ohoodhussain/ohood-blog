@@ -5,7 +5,6 @@ date: 2026-12-20
 category: behind-the-scenes          # behind-the-scenes | data | diary | wins
 cover: cover-file.webp               # in src/assets/img/ — article covers have a full background
 # cover_bg: "#fdf1d6"                # only for a transparent character instead of a full scene
-# card: wide                         # shows the whole cover on the article card (home + category)
 minutes: 5
 tldr: "جملتين تلخص المقالة (تطلع في صندوق «باختصار»)."
 excerpt: "سطر واحد يطلع في Google وفي الواتساب لما أحد يرسل الرابط."
