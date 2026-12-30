@@ -120,6 +120,11 @@ def ar_num(x):
     return str(x).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
 
 
+def ar_minutes(n):
+    n = int(n)
+    return "دقيقة" if n == 1 else "دقيقتين" if n == 2 else f"{ar_num(n)} دقايق"
+
+
 def ar_date(d):
     d = date.fromisoformat(str(d))
     return f"{ar_num(d.day)} {MONTHS[d.month - 1]} {ar_num(d.year)}"
@@ -160,9 +165,9 @@ def after_article(p, posts):
 
 
 def row(p):
-    return (f'<a class="row st" href="{BASE}/{p["slug"]}/">{cover_html(p, "im")}'
+    return (f'<a class="row st{" wide" if p.get("card") == "wide" else ""}" href="{BASE}/{p["slug"]}/">{cover_html(p, "im")}'
             f'<div><i>{esc(CATS[p["category"]]["name"])}</i><h3>{esc(p["title"])}</h3>'
-            f'<p class="sum">{esc(p["tldr"])}</p><small>{ar_num(p.get("minutes", 5))} دقايق</small></div><span class="go">اقرئي ←</span></a>')
+            f'<p class="sum">{esc(p["tldr"])}</p><small>{ar_minutes(p.get("minutes", 5))}</small></div><span class="go">اقرئي ←</span></a>')
 
 
 def build():
@@ -203,7 +208,7 @@ def build():
               "author": {"@type": "Person", "name": CFG["author"]},
               "image": CFG["url"].rstrip("/") + "/assets/img/" + p["cover"]}
         body = (f'<article class="paper st"><div class="top"><div><a class="tag" href="{BASE}/{p["category"]}/">{esc(c["name"])}</a>'
-                f'<h1>{esc(p["title"])}</h1><div class="meta">{esc(CFG["author"])} · {ar_date(p["date"])} · {ar_num(p.get("minutes", 5))} دقايق قراءة</div></div>'
+                f'<h1>{esc(p["title"])}</h1><div class="meta">{esc(CFG["author"])} · {ar_date(p["date"])} · {ar_minutes(p.get("minutes", 5))} قراءة</div></div>'
                 f'{cover_html(p, "cover")}</div>'
                 f'<div class="body">{render_body(p["body"])}{after_article(p, posts)}</div>{join_box(True)}</article>'
                 f'<a class="back" href="{BASE}/">← كل المقالات</a>'

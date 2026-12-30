@@ -140,3 +140,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:18px}
   .end img{width:130px;margin:-60px auto -6px}
   .form{flex-direction:column}
 }
+/* card: wide (front matter) shows the whole 3:2 cover on the article card */
+.row.wide{grid-template-columns:240px 1fr auto}
+.row.wide .im{height:auto;aspect-ratio:3/2}
+@media (max-width:820px){.row.wide{grid-template-columns:1fr}}
